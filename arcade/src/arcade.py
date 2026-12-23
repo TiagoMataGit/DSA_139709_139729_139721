@@ -79,16 +79,18 @@ class Arcade:
         info = self._escolher_jogo()
         if info is None:
             return
+        print()
+        print(info)
         opcao = -1
         while opcao != 0:
-            print()
-            print(info)
             opcao = mostrar_menu(info.get_jogo().get_name(), ["Iniciar partida", "Ver instruções"])
             if opcao == 1:
                 self._jogar(info)
                 opcao = 0
             elif opcao == 2:
+                print("\n--- Instruções ---")
                 print(info.get_jogo().get_instructions())
+                input("\nCarrega em Enter para continuar...")
 
     # joga, regista a partida e pergunta se quer repetir
     def _jogar(self, info):
@@ -116,14 +118,17 @@ class Arcade:
                     continue
                 jogo = info.get_id()
             lista = self._partidas.historico(self._jogador.get_username(), jogo)
+            print("\n--- Resultado do Histórico ---")
             if len(lista) == 0:
                 print("Não há partidas.")
             for partida in lista:
                 print(self._catalogo.get_nome(partida.get_jogo()), "|", partida)
+            input("\nCarrega em Enter para continuar...")
 
     # partidas, melhor, média e total de cada jogo
     def _estatisticas(self):
         total_partidas = 0
+        print("\n--- Estatísticas ---")
         for info in self._catalogo.get_jogos():
             lista = self._partidas.historico(self._jogador.get_username(), info.get_id())
             if len(lista) == 0:
@@ -139,6 +144,7 @@ class Arcade:
             print("Partidas:", len(lista), "| Melhor:", melhor,
                   "| Média:", round(total / len(lista), 1), "| Total:", total)
         print("\nTotal de partidas:", total_partidas)
+        input("\nCarrega em Enter para continuar...")
 
     def _menu_rankings(self):
         opcao = -1
@@ -153,6 +159,7 @@ class Arcade:
                     continue
                 jogo = info.get_id()
             matriz = self._partidas.ranking(jogo)
+            print("\n--- Ranking ---")
             if len(matriz) == 0:
                 print("Ainda não há resultados.")
             posicao = 1
@@ -161,16 +168,20 @@ class Arcade:
                 pontos = linha[1]
                 print(posicao, "º", username, "-", pontos, "pontos")
                 posicao = posicao + 1
+            input("\nCarrega em Enter para continuar...")
 
     def _menu_perfil(self):
         opcao = -1
         while opcao != 0:
             opcao = mostrar_menu("Perfil", ["Ver dados", "Alterar nome"])
             if opcao == 1:
+                print("\n--- Dados do Perfil ---")
                 print(self._jogador)
+                input("\nCarrega em Enter para continuar...")
             elif opcao == 2:
                 if self._jogador.set_nome(input("Novo nome: ").strip()):
                     self._jogadores.guardar()
                     print("Nome alterado.")
                 else:
                     print("Nome inválido (não pode ser vazio nem ter vírgulas).")
+                input("\nCarrega em Enter para continuar...")
